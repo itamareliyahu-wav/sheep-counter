@@ -1,0 +1,10 @@
+# SSL certificates (local dev only)
+cert.pem
+key.pem
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Server script (not needed for static hosting)
+server.py

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheep Counter - Web PoC</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sheep Counter</h1>
+            <p class="subtitle">Real-time detection proof of concept</p>
+        </header>
+
+        <div class="counter-display">
+            <span class="counter-label">Total Count</span>
+            <span id="sheepCount" class="counter-value">0</span>
+        </div>
+
+        <div class="video-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+            <div id="countingLine" class="counting-line"></div>
+            <div id="lineLabel" class="line-label">Counting Line</div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">FPS</span>
+                <span id="fps" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Detected</span>
+                <span id="detected" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Tracked</span>
+                <span id="tracked" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start Camera</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+            <button id="resetBtn" class="btn btn-danger">Reset Count</button>
+        </div>
+
+        <div class="settings-panel">
+            <h3>Settings</h3>
+            <div class="setting-item">
+                <label for="confidenceThreshold">Detection Confidence: <span id="confValue">0.5</span></label>
+                <input type="range" id="confidenceThreshold" min="0.1" max="0.9" step="0.05" value="0.5">
+            </div>
+            <div class="setting-item">
+                <label for="linePosition">Counting Line Position: <span id="lineValue">50</span>%</label>
+                <input type="range" id="linePosition" min="10" max="90" step="5" value="50">
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="showBoxes" checked>
+                    Show Bounding Boxes
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="showTrails" checked>
+                    Show Movement Trails
+                </label>
+            </div>
+        </div>
+
+        <div id="status" class="status">Loading TensorFlow.js model...</div>
+
+        <div class="instructions">
+            <h3>How to Use</h3>
+            <ol>
+                <li>Click "Start Camera" to begin</li>
+                <li>Point camera at sheep (or use a video of sheep)</li>
+                <li>Sheep crossing the counting line will be counted</li>
+                <li>Adjust settings as needed for your environment</li>
+            </ol>
+            <p class="note">
+                <strong>Note:</strong> This PoC uses COCO-SSD which detects "sheep" as one of its 80 classes.
+                For production, a custom-trained model would provide better accuracy.
+            </p>
+        </div>
+    </div>
+
+    <script src="tracker.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
