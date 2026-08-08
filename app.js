@@ -72,6 +72,10 @@ class SheepCounterApp {
         this.showTrailsCheckbox.addEventListener('change', (e) => {
             this.showTrails = e.target.checked;
         });
+
+        document.getElementById('lowLightMode').addEventListener('change', (e) => {
+            this.video.classList.toggle('low-light-mode', e.target.checked);
+        });
     }
 
     updateLinePosition(position) {

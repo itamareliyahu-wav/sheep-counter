@@ -80,6 +80,10 @@ header h1 {
     object-fit: cover;
 }
 
+#video.low-light-mode {
+    filter: brightness(1.5) contrast(1.2);
+}
+
 #canvas {
     position: absolute;
     top: 0;
